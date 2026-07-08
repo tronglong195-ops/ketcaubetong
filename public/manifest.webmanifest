@@ -1,0 +1,10 @@
+{
+  "name": "Thiết kế kết cấu BTCT theo TCVN 5574:2018",
+  "short_name": "TCVN 5574 RC",
+  "description": "Ứng dụng học tập và trực quan hóa kết cấu bê tông cốt thép.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#101418",
+  "theme_color": "#101418",
+  "icons": []
+}

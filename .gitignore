@@ -1,0 +1,26 @@
+node_modules/
+dist/
+.vite/
+.pnpm-store/
+*.log
+*.err
+*.tsbuildinfo
+vite.config.js
+vite.config.d.ts
+
+# Local/editor noise
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+
+# Legacy/generated heavy artifacts kept in the workspace but not deployed
+analysis_apv/
+anh_da_xu_ly/
+printer-backup-*/
+qa_render/
+*.zip
+*.xlam
+*.docx
+*.jpg
