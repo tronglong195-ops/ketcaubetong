@@ -3,41 +3,74 @@ import type { Lesson } from "../../types/engineering";
 export const lessons: Lesson[] = [
   {
     id: "beam-flexure-intro",
-    title: "Dầm BTCT chịu uốn - đọc mô hình từ lực đến cốt thép",
+    title: "BTCT thực hành: đọc dầm, sàn, cột từ mô hình đến tiêu chuẩn",
     objective:
-      "Hiểu quan hệ giữa tải trọng, sơ đồ nội lực, vùng kéo/nén và cách nhìn cốt thép dọc trong một dầm BTCT minh họa.",
+      "Nắm workflow kỹ sư khi đọc một cấu kiện BTCT: xác định sơ đồ làm việc, tải trọng, nội lực, bố trí thép, điều kiện sử dụng và checklist đối chiếu TCVN 5574:2018.",
     formulas: ["simply-supported-moment", "simply-supported-shear", "steel-area"],
-    standardReferenceIds: ["beam-flexure", "beam-shear", "crack-deflection"],
+    standardReferenceIds: [
+      "load-combination",
+      "materials",
+      "beam-flexure",
+      "beam-shear",
+      "slab-flexure",
+      "slab-punching",
+      "column-compression",
+      "crack-deflection",
+      "durability-cover",
+      "detailing-spacing",
+      "anchorage-lap",
+    ],
     sections: [
       {
-        id: "mechanics",
-        title: "Cơ học kết cấu",
+        id: "workflow",
+        title: "Workflow thực tế trước khi tính thép",
         body:
-          "Với dầm kê hai gối chịu tải phân bố đều, nội lực dùng trong bài học được lấy từ mô hình cơ học đàn hồi cơ bản. Đây là phần phân tích kết cấu, chưa phải kiểm tra thiết kế BTCT hoàn chỉnh.",
+          "Một cấu kiện không bắt đầu từ công thức As. Kỹ sư phải xác định công năng, tải trọng, sơ đồ truyền lực, nhịp tính toán, điều kiện liên kết và tổ hợp bất lợi. Sau đó mới đọc biểu đồ N-Q-M, xác định vùng kéo/nén và chọn mô hình kiểm tra theo TCVN 5574:2018.",
       },
       {
-        id: "reinforcement",
-        title: "Tư duy về cốt thép",
+        id: "beam-practice",
+        title: "Dầm: đừng chỉ nhìn mô men giữa nhịp",
         body:
-          "Cốt thép dọc phía dưới trong ví dụ được tô màu nổi để giúp người học nhận ra vùng chịu kéo khi mô men dương chiếm ưu thế. Cốt đai được mô phỏng bằng các đoạn thép tròn khép kín để thể hiện vai trò chịu cắt và giữ lồng thép.",
+          "Với dầm kê hai gối chịu tải đều, mô men dương lớn nhất thường ở giữa nhịp, nhưng lực cắt lớn ở gần gối. Vì vậy ví dụ 3D tách thép dưới, thép trên và cốt đai để người học nhìn được ba câu hỏi khác nhau: uốn đủ chưa, cắt đủ chưa, neo và đai gần gối có thi công được không.",
+      },
+      {
+        id: "slab-practice",
+        title: "Sàn: lớp thép và phương làm việc phải đọc trực quan",
+        body:
+          "Sàn không nên hiểu như một dầm bẹt đơn giản. Cần phân biệt phương chịu lực chính, thép phân bố, thép lớp trên tại gối/cột, chiều dày sàn và điều kiện võng/nứt. Với sàn phẳng hoặc vùng có cột, kiểm tra chọc thủng là một bước riêng, không được gộp chung vào kiểm tra uốn.",
+      },
+      {
+        id: "column-practice",
+        title: "Cột: kiểm tra nén-uốn và cấu tạo nút",
+        body:
+          "Cột trong khung bê tông thường chịu đồng thời lực nén và mô men, không nên kiểm tra như thanh nén đúng tâm. Ngoài thép dọc, cốt đai tại đầu cột, vùng nối thép và nút dầm-cột quyết định lớn tới khả năng thi công và độ an toàn của chi tiết.",
       },
       {
         id: "standard-basis",
-        title: "Cơ sở tiêu chuẩn",
+        title: "Đọc tiêu chuẩn theo checklist thay vì học thuộc rời rạc",
         body:
-          "Các chủ đề liên quan đến cấu kiện chịu uốn, chịu cắt, nứt và võng cần được đối chiếu với bản TCVN 5574:2018 chính thức. Ứng dụng không tự điền điều khoản hoặc hệ số khi chưa xác minh.",
+          "Ứng dụng cố ý không tự ghi số điều khoản hoặc giới hạn cụ thể khi chưa gắn bản tiêu chuẩn chính thức. Thay vào đó, mỗi đối tượng 3D có thẻ 'Cơ sở' để nhắc người học đối chiếu đúng nhóm vấn đề: vật liệu, tải trọng, uốn, cắt, chọc thủng, nứt-võng, lớp bảo vệ, khoảng cách thanh và neo nối.",
+      },
+      {
+        id: "drawing-review",
+        title: "Checklist khi chuyển sang bản vẽ thi công",
+        body:
+          "Sau khi tính đủ cường độ, vẫn phải rà lại lớp bảo vệ, khoảng hở giữa thanh, đường kính uốn móc, chiều dài neo/nối, vị trí cắt thép, vùng đai dày và khả năng đặt thép tại nút. Nhiều lỗi bản vẽ không nằm ở công thức mà nằm ở chỗ thép không lắp được ngoài công trường.",
       },
     ],
     commonMistakes: [
-      "Lẫn lộn công thức cơ học nội lực với kiểm tra thiết kế BTCT theo tiêu chuẩn.",
-      "Xem giá trị cover, đường kính, số thanh trong ví dụ như cấu tạo bắt buộc.",
-      "Bỏ qua kiểm soát nứt, võng và cấu tạo neo nối khi chuyển từ mô hình học tập sang hồ sơ thật.",
+      "Lấy số trong ví dụ minh họa làm luôn số thiết kế mà không có tải trọng, tổ hợp và sơ đồ tính thật.",
+      "Chỉ tính mô men uốn nhưng bỏ qua lực cắt, nứt, võng, neo nối và cấu tạo đai.",
+      "Đảo lớp thép sàn: thép mũ gối/lớp trên bị hiểu nhầm thành thép dưới giữa ô.",
+      "Kiểm tra cột như nén đúng tâm trong khi mô hình khung tạo ra mô men và lệch tâm.",
+      "Bản vẽ đủ thép trên giấy nhưng không kiểm tra khoảng hở, lớp bảo vệ và khả năng thi công tại nút.",
     ],
     checklist: [
-      "Xác định sơ đồ kết cấu và tổ hợp tải trọng.",
-      "Phân biệt vùng chịu kéo/nén theo dấu mô men.",
-      "Kiểm tra lại dữ liệu vật liệu và điều khoản tiêu chuẩn bằng bản chính thức.",
-      "Đọc cốt thép trên mô hình cùng với mặt cắt và metadata.",
+      "Xác định công năng, tải trọng và tổ hợp trước khi đọc nội lực.",
+      "Chọn sơ đồ làm việc và vùng bất lợi của từng cấu kiện.",
+      "Đối chiếu vật liệu, uốn, cắt, nứt, võng, chọc thủng hoặc nén-uốn theo đúng nhóm tiêu chuẩn.",
+      "Rà lại cấu tạo: lớp bảo vệ, khoảng cách thanh, móc đai, neo nối và vùng cắt thép.",
+      "So mô hình 3D với bản vẽ mặt bằng/mặt cắt để tránh nhầm lớp thép khi thi công.",
     ],
   },
 ];

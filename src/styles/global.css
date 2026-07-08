@@ -798,6 +798,77 @@ svg {
   padding: clamp(18px, 2.4vw, 28px);
 }
 
+.case-library-panel {
+  display: grid;
+  gap: 18px;
+  padding: clamp(18px, 2.4vw, 28px);
+}
+
+.case-library-panel h2,
+.practice-reference h2,
+.standard-check-panel h2 {
+  margin: 8px 0 0;
+  font-size: clamp(1.45rem, 2.5vw, 2.45rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.case-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.case-card {
+  display: grid;
+  min-height: 230px;
+  align-content: start;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-panel);
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    background 160ms ease;
+}
+
+.case-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent-2) 58%, var(--line));
+  background: var(--bg-soft);
+}
+
+.case-card span {
+  width: fit-content;
+  border: 1px solid color-mix(in srgb, var(--accent-2) 42%, var(--line));
+  border-radius: 6px;
+  padding: 4px 8px;
+  color: var(--accent-2);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.case-card h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  line-height: 1.15;
+}
+
+.case-card p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.case-card strong {
+  align-self: end;
+  color: var(--accent-3);
+  font-size: 0.86rem;
+}
+
 .overview-panel {
   grid-template-columns: minmax(0, 0.9fr) minmax(320px, 1.1fr);
   align-items: start;
@@ -934,6 +1005,38 @@ svg {
 .lab-header h1 {
   font-size: clamp(1.55rem, 2.6vw, 2.7rem);
   line-height: 1.05;
+}
+
+.lab-header p {
+  max-width: 760px;
+  margin: -8px 0 0;
+  color: var(--text-muted);
+}
+
+.model-switcher {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-panel);
+}
+
+.model-switcher button {
+  min-height: 38px;
+  border: 0;
+  border-radius: 6px;
+  padding: 0 13px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.model-switcher button.active,
+.model-switcher button:hover {
+  background: var(--bg-soft);
+  color: var(--text);
 }
 
 .lab-warning {
@@ -1244,6 +1347,78 @@ svg {
   margin-top: 12px;
 }
 
+.practice-reference,
+.standard-check-panel {
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+}
+
+.practice-reference {
+  grid-template-columns: minmax(0, 0.72fr) minmax(320px, 1fr);
+  align-items: start;
+}
+
+.practice-reference p {
+  max-width: 720px;
+  color: var(--text-muted);
+}
+
+.case-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.case-facts div,
+.standard-check-grid article {
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-panel);
+}
+
+.case-facts span {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.case-facts strong {
+  display: block;
+  margin-top: 7px;
+  font-size: 0.95rem;
+}
+
+.standard-check-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.standard-check-grid article {
+  display: grid;
+  gap: 8px;
+}
+
+.standard-check-grid svg {
+  color: var(--success);
+}
+
+.standard-check-grid h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.standard-check-grid p,
+.standard-check-grid small {
+  margin: 0;
+  color: var(--text-muted);
+}
+
 .chart-panel {
   padding: 16px;
 }
@@ -1363,8 +1538,14 @@ svg {
 @media (max-width: 1220px) {
   .hero-workbench,
   .overview-panel,
+  .practice-reference,
   .calculator-layout,
   .lesson-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .case-card-grid,
+  .standard-check-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1413,6 +1594,14 @@ svg {
     grid-template-columns: 1fr;
   }
 
+  .model-switcher {
+    width: 100%;
+  }
+
+  .model-switcher button {
+    flex: 1;
+  }
+
   .lab-warning {
     max-width: none;
   }
@@ -1445,7 +1634,7 @@ svg {
     bottom: calc(76px + env(safe-area-inset-bottom));
     z-index: 20;
     display: grid;
-    max-height: 42dvh;
+    max-height: 30dvh;
     gap: 10px;
     margin: -118px 10px 16px;
     overflow: auto;
@@ -1506,7 +1695,7 @@ svg {
   }
 
   .mobile-property-sheet.expanded {
-    max-height: 72dvh;
+    max-height: 64dvh;
   }
 
   .mobile-sheet-actions {
@@ -1553,6 +1742,7 @@ svg {
   .metric-grid,
   .calculator-results .metric-grid,
   .formula-grid,
+  .case-facts,
   .workflow-list {
     grid-template-columns: 1fr;
   }

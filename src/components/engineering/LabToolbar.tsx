@@ -9,8 +9,7 @@ import {
   ScanLine,
   Settings2,
 } from "lucide-react";
-import { useModelStore } from "../../store/modelStore";
-import type { ViewMode } from "../../store/modelStore";
+import { useModelStore, type ViewMode } from "../../store/modelStore";
 
 const modes: { id: ViewMode; label: string }[] = [
   { id: "normal", label: "Normal" },
@@ -19,13 +18,19 @@ const modes: { id: ViewMode; label: string }[] = [
 ];
 
 export function LabToolbar() {
+  const activeModelId = useModelStore((state) => state.activeModelId);
   const viewMode = useModelStore((state) => state.viewMode);
   const setViewMode = useModelStore((state) => state.setViewMode);
   const resetModel = useModelStore((state) => state.resetModel);
   const toggleGrid = useModelStore((state) => state.toggleGrid);
   const toggleDimensions = useModelStore((state) => state.toggleDimensions);
+  const exploded = useModelStore((state) => state.exploded);
+  const setExploded = useModelStore((state) => state.setExploded);
+  const sectionCutMm = useModelStore((state) => state.sectionCutMm);
+  const setSectionCutMm = useModelStore((state) => state.setSectionCutMm);
   const isFullscreenLab = useModelStore((state) => state.isFullscreenLab);
   const setFullscreenLab = useModelStore((state) => state.setFullscreenLab);
+  const sectionLimit = activeModelId === "column" ? 3200 : activeModelId === "slab" ? 5400 : 6000;
 
   return (
     <div className="lab-toolbar" aria-label="Viewport tools">
@@ -51,10 +56,20 @@ export function LabToolbar() {
         <button type="button" title="Dimensions" onClick={toggleDimensions} aria-label="Bật tắt kích thước">
           <Ruler size={17} />
         </button>
-        <button type="button" title="Section Cut" aria-label="Section Cut">
+        <button
+          type="button"
+          title="Section Cut"
+          onClick={() => setSectionCutMm(sectionCutMm >= sectionLimit ? Math.round(sectionLimit * 0.58) : sectionLimit)}
+          aria-label="Section Cut"
+        >
           <ScanLine size={17} />
         </button>
-        <button type="button" title="Exploded View" aria-label="Exploded View">
+        <button
+          type="button"
+          title="Exploded View"
+          onClick={() => setExploded(exploded > 0 ? 0 : 70)}
+          aria-label="Exploded View"
+        >
           <Layers3 size={17} />
         </button>
         <button type="button" title="Screenshot" aria-label="Screenshot">

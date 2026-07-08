@@ -10,12 +10,17 @@ function CameraFocusRig() {
   const controlsRef = useRef<OrbitControlsImpl>(null);
   const camera = useThree((state) => state.camera);
   const focusPoint = useModelStore((state) => state.focusPoint);
+  const activeModelId = useModelStore((state) => state.activeModelId);
   const target = useMemo(() => new THREE.Vector3(...focusPoint), [focusPoint]);
+  const offset = useMemo(() => {
+    if (activeModelId === "slab") return new THREE.Vector3(3.4, 2.0, 3.1);
+    if (activeModelId === "column") return new THREE.Vector3(2.2, 1.6, 2.3);
+    return new THREE.Vector3(2.8, 1.4, 2.4);
+  }, [activeModelId]);
 
   useEffect(() => {
-    const offset = new THREE.Vector3(2.8, 1.4, 2.4);
     camera.position.lerp(target.clone().add(offset), 0.35);
-  }, [camera, target]);
+  }, [camera, offset, target]);
 
   useFrame(() => {
     if (!controlsRef.current) return;
@@ -42,6 +47,8 @@ function CameraFocusRig() {
 function SceneContents() {
   const showGrid = useModelStore((state) => state.showGrid);
   const showAxis = useModelStore((state) => state.showAxis);
+  const activeModelId = useModelStore((state) => state.activeModelId);
+  const gridY = activeModelId === "column" ? -0.08 : activeModelId === "slab" ? -0.22 : -0.48;
 
   return (
     <>
@@ -53,7 +60,7 @@ function SceneContents() {
         <ReinforcedConcreteBeam3D />
         <Environment preset="city" />
       </Suspense>
-      {showGrid && <Grid position={[0, -0.48, 0]} args={[8, 4]} cellSize={0.25} sectionSize={1} fadeDistance={9} infiniteGrid />}
+      {showGrid && <Grid position={[0, gridY, 0]} args={[8, 4]} cellSize={0.25} sectionSize={1} fadeDistance={9} infiniteGrid />}
       {showAxis && (
         <GizmoHelper alignment="bottom-right" margin={[76, 76]}>
           <GizmoViewport axisColors={["#ef4444", "#22c55e", "#39d3ff"]} labelColor="#ffffff" />

@@ -4,6 +4,7 @@ import { useModelStore } from "../../store/modelStore";
 
 export function LabTimeline() {
   const [playing, setPlaying] = useState(false);
+  const activeModelId = useModelStore((state) => state.activeModelId);
   const loadFactor = useModelStore((state) => state.loadFactor);
   const exploded = useModelStore((state) => state.exploded);
   const sectionCutMm = useModelStore((state) => state.sectionCutMm);
@@ -11,6 +12,7 @@ export function LabTimeline() {
   const setExploded = useModelStore((state) => state.setExploded);
   const setSectionCutMm = useModelStore((state) => state.setSectionCutMm);
   const resetModel = useModelStore((state) => state.resetModel);
+  const sectionLimit = activeModelId === "column" ? 3200 : activeModelId === "slab" ? 5400 : 6000;
 
   useEffect(() => {
     if (!playing) return undefined;
@@ -46,7 +48,7 @@ export function LabTimeline() {
         <input
           type="range"
           min="0"
-          max="6000"
+          max={sectionLimit}
           step="50"
           value={sectionCutMm}
           onChange={(event) => setSectionCutMm(Number(event.target.value))}

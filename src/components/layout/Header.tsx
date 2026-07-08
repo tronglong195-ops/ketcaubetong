@@ -25,7 +25,7 @@ export function Header({ onOpenMenu }: HeaderProps) {
 
       <label className="global-search" aria-label="Tìm kiếm toàn hệ thống">
         <Search size={18} />
-        <input placeholder="Tìm dầm, cốt thép, công thức, tiêu chuẩn..." />
+        <input placeholder="Tìm dầm, sàn, cột, cốt thép, công thức..." />
         <kbd>Ctrl K</kbd>
       </label>
 
@@ -36,7 +36,7 @@ export function Header({ onOpenMenu }: HeaderProps) {
         </NavLink>
         <NavLink to="/lesson/beam-flexure-intro" className="header-tool">
           <BookOpen size={18} />
-          <span>Formula</span>
+          <span>Lesson</span>
         </NavLink>
         <NavLink to="/calculator" className="header-tool">
           <Calculator size={18} />

@@ -1,12 +1,15 @@
 import { ChevronDown, Eye, Focus } from "lucide-react";
-import { structuralObjects } from "../../data/models/beamModel";
+import { getObjectsForModel, getStructuralModel } from "../../data/models/beamModel";
 import { useModelStore } from "../../store/modelStore";
 
 export function ModelTree() {
+  const activeModelId = useModelStore((state) => state.activeModelId);
   const selectedObjectId = useModelStore((state) => state.selectedObjectId);
   const setSelectedObject = useModelStore((state) => state.setSelectedObject);
-  const root = structuralObjects.find((object) => object.id === "beam-b1");
-  const children = structuralObjects.filter((object) => object.parentId === "beam-b1");
+  const model = getStructuralModel(activeModelId);
+  const objects = getObjectsForModel(activeModelId);
+  const root = objects.find((object) => object.id === model.rootId);
+  const children = objects.filter((object) => object.parentId === model.rootId);
 
   return (
     <aside className="lab-panel model-tree-panel" aria-label="Model Tree">

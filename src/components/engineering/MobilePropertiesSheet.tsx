@@ -29,8 +29,8 @@ export function MobilePropertiesSheet() {
           ))}
       </dl>
       <div className="mobile-sheet-actions">
-        <button type="button">View Details</button>
-        <button type="button">Isolate</button>
+        <button type="button">Chi tiết</button>
+        <button type="button">Cô lập</button>
         <button type="button">Focus</button>
       </div>
     </aside>

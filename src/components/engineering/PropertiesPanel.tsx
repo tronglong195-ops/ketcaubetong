@@ -13,7 +13,7 @@ export function PropertiesPanel() {
     return (
       <aside className="lab-panel properties-panel">
         <span className="section-kicker">Properties</span>
-        <p>Chọn một cấu kiện trên mô hình để xem metadata.</p>
+        <p>Chọn một cấu kiện trên mô hình để xem metadata và điểm cần đối chiếu tiêu chuẩn.</p>
       </aside>
     );
   }
@@ -52,8 +52,8 @@ export function PropertiesPanel() {
         )}
       </div>
       <div className="panel-actions">
-        <button type="button">View Details</button>
-        <button type="button">Isolate</button>
+        <button type="button">Chi tiết</button>
+        <button type="button">Cô lập</button>
         <button type="button">Focus</button>
       </div>
     </aside>
